@@ -1,0 +1,69 @@
+{
+  "fetched_at_utc": "2026-12-27T13:55:51.194899+00:00",
+  "requested_start": "2018-09-01",
+  "requested_end": "2026-12-27",
+  "files": {
+    "spy": {
+      "ticker": "SPY",
+      "path": "spy.parquet",
+      "rows": 2089,
+      "first_date": "2018-09-04",
+      "last_date": "2026-12-24",
+      "sha256": "7afa7e538d45140e971366eff26f606099b100bcba764d46591baa197020fd50"
+    },
+    "vix": {
+      "ticker": "^VIX",
+      "path": "vix.parquet",
+      "rows": 2092,
+      "first_date": "2018-09-04",
+      "last_date": "2026-12-24",
+      "sha256": "58ee6b97003f53116b13f2215a85b3a30177d9db2aa1aa0319387ab35c19c505"
+    },
+    "vix3m": {
+      "ticker": "^VIX3M",
+      "path": "vix3m.parquet",
+      "rows": 2089,
+      "first_date": "2018-09-04",
+      "last_date": "2026-12-24",
+      "sha256": "d6ef11fef14d8d473b4c604e5eea8ec304c3dbd6a42477973d57625a5bbc990c"
+    },
+    "hyg": {
+      "ticker": "HYG",
+      "path": "hyg.parquet",
+      "rows": 2089,
+      "first_date": "2018-09-04",
+      "last_date": "2026-12-24",
+      "sha256": "e6988cb5cb8d614cb67d32e95e123ce31239f4774257d78ed53a356b39a1dd32"
+    },
+    "ief": {
+      "ticker": "IEF",
+      "path": "ief.parquet",
+      "rows": 2089,
+      "first_date": "2018-09-04",
+      "last_date": "2026-12-24",
+      "sha256": "a59bc6ac8ec6a6d3ce74205c2a7553cb3bb0ac9f8b8d57ea4502f8f4c41c9643"
+    },
+    "skew": {
+      "ticker": "^SKEW",
+      "path": "skew.parquet",
+      "rows": 2043,
+      "first_date": "2018-09-04",
+      "last_date": "2026-12-24",
+      "sha256": "173bda81d4a3c14fcc2b51a314614bb7076ccdf9903726dfae079d41bc2e0f0f"
+    }
+  },
+  "news_uncertainty": {
+    "series_id": "USEPUINDXD",
+    "source": "FRED St. Louis Fed (Baker, Bloom & Davis Daily News-Based EPU)",
+    "source_mode": "fred_usepuindxd",
+    "path": "epu.parquet",
+    "rows": 3037,
+    "first_date": "2018-09-01",
+    "last_date": "2026-12-24",
+    "sha256": "cc81dcee28bf5ef70be725d8c0590d127bd0cd51aba36fd56a31f7f735850852"
+  },
+  "gdelt": {
+    "source_mode": "not_requested_rate_limited_429"
+  },
+  "snapshot_hash": "8c8f8a4d36222ef8"
+}

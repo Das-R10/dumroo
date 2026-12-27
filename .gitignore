@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Env & secrets
+.env
+.env.local
+
+# Node
+frontend/node_modules/
+frontend/dist/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Note: data/raw/*.parquet & manifest.json and data/runs/holdout_runs.log
+# are intentionally COMMITTED for offline reproducible hackathon judging.
+data/processed/

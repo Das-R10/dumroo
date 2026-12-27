@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>FactorLens — One-Page Design, Limitations & AI Usage Log</title>
+  <style>
+    @page { size: A4 portrait; margin: 7mm 9mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Inter, -apple-system, Arial, sans-serif;
+      color: #0f172a;
+      font-size: 7.35pt;
+      line-height: 1.24;
+      background: #ffffff;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+    .brand { display: flex; align-items: center; gap: 7px; }
+    .mark {
+      background: #0f172a; color: #fff; font-family: Consolas, monospace;
+      font-weight: 700; font-size: 10pt; padding: 4px 6px; border-radius: 4px;
+    }
+    h1 { font-size: 12.5pt; margin: 0; letter-spacing: -0.02em; line-height: 1.08; }
+    .sub { font-size: 6.7pt; color: #475569; margin-top: 1px; }
+    .meta {
+      text-align: right; font-family: Consolas, monospace;
+      font-size: 6.5pt; color: #475569; line-height: 1.3; white-space: nowrap;
+    }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+      margin-bottom: 6px;
+    }
+    .kpi {
+      border: 1px solid #e2e8f0; border-radius: 4px; background: #f8fafc;
+      padding: 3.5px 5.5px;
+    }
+    .kpi-l { font-size: 5.9pt; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; }
+    .kpi-v { font-family: Consolas, monospace; font-size: 9.6pt; font-weight: 700; color: #0f172a; line-height: 1.15; }
+    .kpi-v.pos { color: #047857; }
+    .kpi-v.neg { color: #be123c; }
+    .kpi-s { font-size: 6pt; color: #64748b; }
+    h2 {
+      font-size: 7.7pt; text-transform: uppercase; letter-spacing: 0.045em;
+      color: #0f172a; border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 1.5px; margin: 6px 0 3px 0;
+    }
+    p { margin: 0 0 3px 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; align-items: start; }
+    table { width: 100%; border-collapse: collapse; font-size: 6.6pt; margin-top: 2px; table-layout: auto; }
+    th, td { border: 1px solid #e2e8f0; padding: 2px 3.5px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; color: #334155; font-size: 6.4pt; }
+    .num { text-align: right; font-family: Consolas, monospace; white-space: nowrap; }
+    .tag {
+      display: inline-block; background: #eef2ff; color: #4338ca;
+      border: 1px solid #c7d2fe; border-radius: 2px; font-size: 5.6pt;
+      font-weight: 700; padding: 0 2.5px; margin-left: 2px;
+    }
+    ul { margin: 1.5px 0 2px 0; padding-left: 12px; }
+    li { margin-bottom: 1.8px; }
+    .mono { font-family: Consolas, monospace; font-size: 6.55pt; }
+    .callout {
+      background: #f8fafc; border-left: 2.5px solid #0f172a;
+      padding: 3.5px 6px; font-size: 6.6pt; margin-top: 5px; color: #334155;
+    }
+    .footer {
+      margin-top: 5px; padding-top: 3px; border-top: 1px solid #e2e8f0;
+      display: flex; justify-content: space-between; font-size: 6.2pt; color: #64748b;
+    }
+    .ai-table td:nth-child(1) { font-weight: 600; width: 13%; white-space: nowrap; }
+    .ai-table td:nth-child(2) { width: 27%; }
+    .ai-table td:nth-child(3) { width: 30%; }
+    .ai-table td:nth-child(4) { width: 30%; }
+    .note { font-size: 6.2pt; color: #475569; margin-top: 2px; line-height: 1.22; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <div class="mark">5F</div>
+      <div>
+        <h1>FactorLens — Design, Limits &amp; AI Usage Log</h1>
+        <div class="sub">Dumroo Hackathon 2026 · Problem 1: 5-Factor Trading Decision System · SPY (US Equities, Long-Only Default)</div>
+      </div>
+    </div>
+    <div class="meta">
+      Snapshot SHA-256: <b>8c8f8a4d36222ef8</b><br/>
+      Locked Config: <b>adc7df114d21ddf8</b><br/>
+      2018-09-04 → 2026-12-24 (2,089 bars)
+    </div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-l">Locked Holdout Ret</div>
+      <div class="kpi-v pos">+2.46%</div>
+      <div class="kpi-s">18m unseen · Sh 0.506</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">Holdout Max DD</div>
+      <div class="kpi-v neg">−2.80%</div>
+      <div class="kpi-s">vs. SPY −11.57% (4.1×)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">Holdout Win / PF</div>
+      <div class="kpi-v">71.4% / 2.60</div>
+      <div class="kpi-s">7 trades · recon −$0.01</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">Full 7y Max DD</div>
+      <div class="kpi-v neg">−6.89%</div>
+      <div class="kpi-s">vs. SPY −33.62% (4.9×)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">Full 7y Ret / Vol</div>
+      <div class="kpi-v pos">+12.58%</div>
+      <div class="kpi-s">3.15% vol · 6/7 yrs +</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h2>1. Five Orthogonal Factors &amp; Ablation</h2>
+      <p><b>Why SPY?</b> Eliminates single-stock survivorship bias, earnings gaps, and missing FX volume; aligns free options-vol, credit, and news-uncertainty series on one NYSE calendar with low cost (~2–5 bps RT vs. NSE delivery's ~23+ bps STT/stamp/DP drag).</p>
+      <table>
+        <thead>
+          <tr><th>Factor (Wt)</th><th>Signal &amp; Source (causal, [−1,+1])</th><th class="num">VIF</th><th class="num">ΔSh Val/HO*</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>F1</b> Trend (25%)</td><td>ATR-norm EMA50−EMA200 + sER<sub>20</sub> (SPY)</td><td class="num">1.50</td><td class="num">−1.20/−0.44</td></tr>
+          <tr><td><b>F2</b> Reversion (15%)</td><td>−tanh(z<sub>60</sub>(5d log-ret)), shift(1) (SPY)</td><td class="num">1.44</td><td class="num">+0.20/−0.03</td></tr>
+          <tr><td><b>F3</b> Vol Term (25%)</td><td>VIX/VIX3M &amp; VIX 252d z; veto &gt;1.05</td><td class="num">1.92</td><td class="num">+0.68/−0.18</td></tr>
+          <tr><td><b>F4</b> Credit (20%)</td><td>20d Δ log(HYG/IEF), 126d causal z</td><td class="num">1.08</td><td class="num">−0.51/−0.38</td></tr>
+          <tr><td><b>F5</b> AADI <span class="tag">ORIG</span> (15%)</td><td>FRED USEPUINDXD (t−1) + price gate</td><td class="num">1.03</td><td class="num">+0.07/+0.07</td></tr>
+        </tbody>
+      </table>
+      <div class="note">*Leave-one-out ΔSharpe when dropped: negative = factor helped. F5 helped turbulent <b>2020–2023 Train (ΔSh −0.16, DD −6.89% vs. −7.65%)</b>; mildly flat in calm 2024–2026 bulls.</div>
+      <p style="margin-top:3px;"><b>Origin of F5 (AADI):</b> Adapted conceptually from separating fast viral attention spikes (<i>S<sub>attn</sub></i>) from fatigue-decayed adoption (<span class="mono">A<sub>t</sub>=(1−γ)A<sub>t−1</sub>+γS<sub>t</sub></span>, γ=0.15) — rebuilt deterministically on Baker–Bloom–Davis daily newspaper uncertainty (<span class="mono">USEPUINDXD</span>, 0 NaNs, zero LLMs). Gate <span class="mono">(1−|C<sub>px</sub>|)</span> shuts off contrarian buzz divergence during active crashes.</p>
+    </div>
+
+    <div>
+      <h2>2. Decision, Risk &amp; Backtest Integrity</h2>
+      <ul>
+        <li><b>Decision:</b> <span class="mono">C<sub>t</sub>=Σw<sub>i</sub>S<sub>i</sub></span> damped by opposing-weight <span class="mono">κ∈[0.60,1.00]</span> + F1/F3 veto. Hysteresis (<span class="mono">+0.18</span> BUY / <span class="mono">−0.05</span> EXIT); every trade stores full factor breakdown &amp; plain-English reason.</li>
+        <li><b>Sizing &amp; Stops:</b> <span class="mono">min(1.5% risk/2.5×ATR, 12% vol tgt, 95% cap)×conv</span>. 2.5×ATR stop; ratchet trail 3.5×ATR (2.0×ATR at +2% mo). Gap-down fills at <span class="mono">Open−slip</span>; dual-touch fills stop first.</li>
+        <li><b>Breakers:</b> −2% day, −3.5% wk, −6% soft throttle (<b>192 days in 2022–23</b>), −10% hard DD + 20d lock. <b>Anti-leakage:</b> t+1 Open fills, shift(1) z-scores, t−1 EPU lag, 19 tests (<span class="mono">1e−12</span> trunc., <span class="mono">1e6</span> poison), 1 locked HO run. VIX(t−1) check: +2.90% (Sh 0.596).</li>
+      </ul>
+      <table>
+        <thead><tr><th>System / Stress (Full 7y)</th><th class="num">Ret</th><th class="num">Sharpe</th><th class="num">Max DD</th><th class="num">Calmar</th></tr></thead>
+        <tbody>
+          <tr><td><b>FactorLens 5F (18.9% exp.)</b></td><td class="num"><b>+12.58%</b></td><td class="num"><b>0.557</b></td><td class="num"><b>−6.89%</b></td><td class="num"><b>0.249</b></td></tr>
+          <tr><td>SPY Buy &amp; Hold</td><td class="num">+151.97%</td><td class="num">0.762</td><td class="num">−33.62%</td><td class="num">0.422</td></tr>
+          <tr><td>60/40 SPY-IEF (Qtrly)</td><td class="num">+79.99%</td><td class="num">0.767</td><td class="num">−21.23%</td><td class="num">0.415</td></tr>
+          <tr><td>SMA 50/200 Baseline</td><td class="num">+78.65%</td><td class="num">0.576</td><td class="num">−33.48%</td><td class="num">0.260</td></tr>
+          <tr><td>Cost Stress: 20 bps RT</td><td class="num">+8.79%</td><td class="num">0.417</td><td class="num">−7.04%</td><td class="num">—</td></tr>
+          <tr><td>Walk-Fwd 10F (Pr / Eq / Adp)</td><td class="num">+5.5/+2.1/+7.5%</td><td class="num">0.33/0.14/0.48</td><td class="num">−6.7/−6.8/−6.3%</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2>3. Honest Limitations &amp; What We Left Out (and Why)</h2>
+  <div class="two-col">
+    <ul>
+      <li><b>Target &amp; CAGR Gap:</b> Risk-cap sizing deployed only <b>~40.1%</b> when invested on Holdout (24.0% avg exp., 3.34% vol) with <b>0% cash yield</b> — trailing SPY's bull CAGR and missing the +2%/mo target (<b>0/18 HO mos, 2/84 full mos</b>; 1.6% daily / 1.3% wkly hits).</li>
+      <li><b>Sample &amp; Model Limits:</b> Only <b>7 Holdout trades</b>. Full-period random-entry null rank: <b>60.2%</b> (Sh 0.557 vs. 0.470 median; not p&lt;0.05). <span class="mono">HYG/IEF</span> has mild duration mismatch in rate shocks (2022). Daily stops cannot cap overnight gaps past −10%.</li>
+    </ul>
+    <ul>
+      <li><b>Left Out — LLMs / Agent Personas:</b> Non-deterministic, slow, and exposed to pretraining-weight look-ahead contamination in historical backtests.</li>
+      <li><b>Left Out — Scope &amp; Infra:</b> Options/futures/intraday (data cost &amp; roll/IV bugs); shorting by default (borrow cost &amp; skew); Postgres/Redis/live broker API (zero quant value; live trading barred); NSE delivery (~23+ bps statutory STT drag).</li>
+    </ul>
+  </div>
+
+  <h2>4. AI Usage Log (What We Used AI For, What It Got Wrong &amp; What We Changed / Rejected)</h2>
+  <table class="ai-table">
+    <thead>
+      <tr><th>Area</th><th>AI Assistance Used</th><th>What AI Got Wrong / Failed</th><th>What We Changed or Rejected</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Alt-Data (F5)</td>
+        <td>Drafted GDELT DOC 2.0 direct-HTTP quarterly chunker with exponential backoff.</td>
+        <td>Live endpoint returned <span class="mono">HTTP 429</span> (1 req / 5s shared limit); aborted at <b>0/68 chunks</b>.</td>
+        <td>Switched <b>pre-backtest (zero peeking)</b> to peer-reviewed <b>FRED <span class="mono">USEPUINDXD</span></b> (3,037 rows, 0 NaNs, 0.5s fetch); kept GDELT optional.</td>
+      </tr>
+      <tr>
+        <td>Calibration</td>
+        <td>Suggested <span class="mono">+0.30</span> BUY bar, <span class="mono">0.50</span> conviction floor, unscaled F5 divergence terms.</td>
+        <td>Orthogonal 5F Train <span class="mono">std=0.235</span> (only 19.7% days ≥0.30) &amp; <span class="mono">F5 std=0.164</span> (3× smaller than F2–F4), muting exposure &amp; F5.</td>
+        <td>Matched scales on <b>Train-only</b> dispersion (<span class="mono">+0.18/−0.05</span> band, <span class="mono">vel_scale=2.0</span>, <span class="mono">div_scale=1.2</span>, <span class="mono">2.5×ATR</span> stop) before locking.</td>
+      </tr>
+      <tr>
+        <td>Code &amp; Report</td>
+        <td>Scaffolded modular FastAPI, React/TS, pytest suite, and Markdown report generator.</td>
+        <td>Caught <span class="mono">pd.concat(ignore_index=False)</span>, missing <span class="mono">vite-env.d.ts</span> (<span class="mono">ImportMeta.env</span> TS error), unused import, stale F5 labels, and missing monthly table.</td>
+        <td>Fixed all defects; added Month × Year table, exposure/Calmar notes, and 19 tests (truncation, poison, stops, ≤$0.02 recon diff).</td>
+      </tr>
+      <tr>
+        <td>Scope &amp; Claims</td>
+        <td>Early plan considered reusing a behavioural LLM simulation repo and setting high targets.</td>
+        <td>Risk of inheriting 3,480-line qualitative bloat, non-reproducible runs, and overstated profitability claims.</td>
+        <td>Rejected all LLM/network-graph code; built ~1,200-LOC deterministic engine. Reported 60.2% null rank, 0/18 mo hits, and 2022 −4.69% candidly.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <b>Reproducibility &amp; Live-Round Readiness:</b> Runs 100% offline from bundled Parquet snapshots + SHA-256 manifest. Adding/swapping a factor = 1 file in <span class="mono">factors/</span> + 1 registry entry + 1 YAML weight. Risk, decision, and cost logic live in isolated ~100-line modules (<span class="mono">risk_engine.py</span>, <span class="mono">decision_engine.py</span>, <span class="mono">cost_model.py</span>) for rapid 15-minute live edits. Historical simulation only — zero real money, zero profitability guarantee.
+  </div>
+
+  <div class="footer">
+    <span>FactorLens · Dumroo Hackathon 2026 (Problem 1)</span>
+    <span>Code: factorlens/ · Full report: docs/backtest_report.md · Holdout audit: data/runs/holdout_runs.log (1 run)</span>
+  </div>
+</body>
+</html>

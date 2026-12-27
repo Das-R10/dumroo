@@ -1,0 +1,126 @@
+# FactorLens Default Strategy Configuration
+# All parameters are declarative and auditable so live-round changes take seconds.
+
+meta:
+  name: "FactorLens 5-Factor SPY Strategy"
+  version: "1.0.0"
+  symbol: "SPY"
+  market: "US Equities (NYSE Arca)"
+  position_mode: "long_only"   # long_only | long_short
+  initial_capital: 100000.0
+  cash_yield_annual: 0.0       # Conservative default: 0% return on idle cash
+
+splits:
+  fetch_start: "2018-09-01"
+  warmup_start: "2019-01-01"
+  train_start: "2020-01-02"
+  train_end: "2023-12-31"
+  val_start: "2024-01-01"
+  val_end: "2025-06-30"
+  holdout_start: "2025-07-01"
+  holdout_end: "2026-12-26"
+
+factors:
+  weights:
+    F1_trend_efficiency: 0.25
+    F2_short_reversion: 0.15
+    F3_vol_regime: 0.25
+    F4_credit_appetite: 0.20
+    F5_aadi_divergence: 0.15
+  enabled:
+    F1_trend_efficiency: true
+    F2_short_reversion: true
+    F3_vol_regime: true
+    F4_credit_appetite: true
+    F5_aadi_divergence: true
+  renormalize_stale: false      # Conservative: do not inflate healthy factors on missing data
+  max_stale_factors_allowed: 1  # >= 2 stale factors -> fail safe to STAY OUT
+  params:
+    F1_trend_efficiency:
+      er_window: 20
+      ema_fast: 50
+      ema_slow: 200
+      atr_window: 14
+      slope_scale: 4.0
+      trend_mix: 0.55
+    F2_short_reversion:
+      return_window: 5
+      z_window: 60
+      tanh_scale: 1.75
+    F3_vol_regime:
+      z_window: 252
+      ratio_mix: 0.60
+      ratio_scale: 0.80
+      level_scale: 0.60
+      backwardation_veto: 1.05
+    F4_credit_appetite:
+      roc_window: 20
+      z_window: 126
+      tanh_scale: 1.50
+    F5_aadi_divergence:
+      z_window: 90
+      churn_gamma: 0.15
+      velocity_lag: 5
+      velocity_scale: 2.0
+      price_return_window: 5
+      vol_window: 20
+      velocity_mix: 0.55
+      divergence_scale: 1.20
+      max_stale_calendar_days: 3
+
+decision:
+  buy_entry_threshold: 0.18
+  sell_warning_threshold: -0.20
+  long_exit_threshold: -0.05
+  short_entry_threshold: -0.25   # Used only when position_mode == long_short
+  short_exit_threshold: 0.08
+  opposing_conviction_cutoff: 0.20
+  conflict_start_weight: 0.25
+  conflict_slope: 0.50
+  conflict_min_multiplier: 0.60
+  core_veto_threshold: 0.30      # F1 vs F3 strong opposition blocks fresh BUY
+  min_hold_days: 2               # Signal exits only (never blocks stops/DD breaker)
+  stop_cooldown_days: 3          # Wait after stop-loss before re-entering
+
+risk:
+  max_risk_per_trade: 0.015      # 1.5% of current equity (capped by vol target & notional)
+  atr_stop_multiplier: 2.5       # Initial stop = entry - 2.5 * ATR(14) (swing breathing room)
+  atr_trail_multiplier: 3.5      # Trailing stop = close - 3.5 * ATR(14)
+  atr_trail_tight_multiplier: 2.0  # Tightened trail in monthly profit-protection mode
+  enable_take_profit_cap: false  # Optional 3.5R ceiling (A/B tested on Validation)
+  take_profit_r_multiple: 3.5
+  vol_target_annual: 0.12        # 12% annualized volatility target
+  vol_floor_annual: 0.08
+  max_position_pct: 0.95         # Zero leverage; 5% cash buffer
+  conviction_floor: 0.75
+  conviction_low_score: 0.15
+  conviction_span: 0.35
+  daily_loss_halt: -0.020        # -2.0% day equity drop -> skip next-day entries
+  weekly_loss_halt: -0.035       # -3.5% week equity drop -> block entries rest of week
+  soft_dd_threshold: -0.060      # -6.0% peak-to-trough -> halve risk & raise entry bar
+  soft_dd_entry_threshold: 0.28
+  hard_dd_threshold: -0.100      # -10.0% peak-to-trough -> liquidate & lock defensive
+  hard_dd_lock_days: 20
+  dd_recovery_vix_ratio: 0.95
+  dd_recovery_score: 0.40
+  dd_recovery_confirm_days: 3
+
+targets:
+  daily_target: 0.005            # +0.5% soft tracking target
+  weekly_target: 0.010           # +1.0% soft tracking target
+  monthly_target: 0.020          # +2.0% activates profit-protection mode
+  monthly_hard_cap: 0.035        # +3.5% blocks fresh new entries for rest of month
+  enable_monthly_protection: true
+
+costs:
+  commission_per_share: 0.005    # IBKR Pro Fixed proxy
+  commission_min: 1.00
+  commission_max_pct: 0.01
+  sec_fee_rate_sell: 0.0000278   # Configurable regulatory sell-side fee rate
+  finra_taf_per_share_sell: 0.000166
+  finra_taf_max_sell: 8.30
+  slippage_base_bps: 0.5
+  slippage_atr_coeff_bps: 0.75
+  slippage_atr_ratio_min: 0.5
+  slippage_atr_ratio_max: 4.0
+  short_borrow_annual: 0.005     # Used only when position_mode == long_short
