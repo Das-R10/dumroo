@@ -40,7 +40,8 @@ FactorLens is a deterministic, explainable, leak-free **5-factor daily trading d
 
 ### 1. Backend Setup & Tests
 ```bash
-cd factorlens/backend
+git clone https://github.com/Das-R10/dumroo.git
+cd dumroo/backend
 python -m venv .venv
 # Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
@@ -57,7 +58,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 ### 2. Frontend Setup
 ```bash
-cd factorlens/frontend
+cd dumroo/frontend
 npm install
 npm run dev
 # Open http://localhost:5173
